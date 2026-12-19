@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f8f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="漫遊手帖">
+<title>@@TITLE@@｜漫遊手帖</title>
+<style>
+@@STYLE@@
+</style>
+</head>
+<body>
+<div id="paper" class="shell">@@PAPER@@</div>
+<div class="shell">
+<header class="row between">
+<div class="brand">
+<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#155e56"/><circle cx="29.5" cy="13" r="5" fill="#ffc57f"/><path d="M4 28 16 13 26 25 32 20 40 29Q29 27 20 30T4 28" fill="#fff2d7"/><path d="M9 34q9 2 15 0t11-1" fill="none" stroke="#99d4b7" stroke-width="2.4" stroke-linecap="round"/></svg>
+<div>漫遊手帖<span>ROAM NOTES</span></div>
+</div>
+<div class="actions">
+<button class="btn outline" id="ai"><span class="icon" data-i="spark"></span>用 AI 排行程</button>
+<button class="btn primary" id="download" title="下載行程 HTML" aria-label="下載行程 HTML"><span class="icon" data-i="save"></span><span class="label">下載</span></button>
+</div>
+</header>
+<main>
+<section class="hero">
+@@COVER@@
+<div class="heroText">
+<div class="strap">我的旅行計畫</div>
+<div class="tripTitle"><h1 id="name"></h1><button class="square" data-i="pen" id="settings" title="修改旅行名稱和日期" aria-label="修改旅行名稱和日期"></button></div>
+<div class="meta row" id="meta"></div>
+</div>
+</section>
+<nav class="rail" aria-label="每日行程">
+<div class="tabs" id="tabs"></div>
+<button class="btn" id="moreDays"><span data-i="plus"></span>加一天</button>
+</nav>
+<div class="intro">
+<div class="titleOnly"><h2 id="dayName"></h2><button class="square muted" id="dayEdit" data-i="pen" title="修改這一天" aria-label="修改這一天"></button></div>
+<div class="row"><span id="count"></span><button class="btn" id="route"><span data-i="route"></span>整日路線</button></div>
+</div>
+<div id="list"></div>
+<button class="btn add" id="add"><span data-i="plus"></span>新增地點</button>
+</main>
+<footer>
+<p id="notice">變更只會儲存在這個瀏覽器。換裝置或分享前，請先下載新版行程。</p>
+<p>行程時間為建議值。出發前請確認營業時間與實際路線。</p>
+</footer>
+</div>
+<dialog id="modal" aria-labelledby="caption">
+<div class="head row between"><h2 id="caption"></h2><button id="close" class="square" data-i="x" aria-label="關閉"></button></div>
+<div class="form" id="form"></div>
+</dialog>
+<div role="status" id="toast" hidden></div>
+
+<script id="data" type="application/json">
+@@DATA@@
+</script>
+<script>
+@@JS@@
+</script>
+</body>
+</html>
