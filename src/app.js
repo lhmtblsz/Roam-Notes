@@ -3,7 +3,9 @@ const $=id=>document.getElementById(id);
 document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i));
 
 // 各類景點的 SVG 圖示。
-const art={
+const art={brick:'<rect width="80" height="80" fill="#fce7bd"/><circle cx="62" cy="18" r="11" fill="#ea9756"/><path fill="#4f7e59" d="M0 0H43Q47 8 32 10Q38 20 18 21Q20 34 0 32Z"/><path fill="#aa4933" d="M0 19L61 44V62L0 78Z"/><path stroke="#eea477" fill="none" stroke-width="1.5" d="M0 34L61 48M0 48L61 53M0 62L61 58M15 25V38M34 34V42M48 38V45M8 36V49M25 40V50M41 44V51M54 46V53M15 49V61M34 51V60M48 52V59M8 62V77M25 61V71M41 59V68M54 59V65"/><path stroke="#67392d" stroke-width="4" d="M-2 17L63 44"/><path fill="#2e5844" d="M0 80Q4 63 19 67Q20 59 30 68L7 80ZM59 65Q61 49 67 56Q72 43 80 48V70Z"/><path fill="#d7a06b" d="M0 80L64 61H80L36 80Z"/>',
+harbor:'<rect width="80" height="80" fill="#fae3b9"/><circle cx="51" cy="29" r="16" fill="#f4a058"/><path fill="#628377" d="M0 33L13 28L41 45L67 36L80 32V80H0Z"/><path fill="#408686" d="M0 46H80V80H0Z"/><path fill="#fff5d7" d="M0 48H80V50H0ZM37 54H61V56H37ZM48 60H66V62H48ZM31 65H53V67H31ZM43 72H63V74H43ZM30 25L12 51H30ZM33 34L43 51H33Z"/><path fill="#18464a" d="M7 53H47L40 60H14ZM30 23H32V54H30Z"/><path fill="#d05236" d="M32 23L43 26L32 30Z"/><path fill="#2c5351" d="M80 65L43 80H80Z"/><path stroke="#ffeac2" fill="none" stroke-width="2" d="M57 48V44M65 48V41M73 48V43"/>',
+banyan:'<rect width="80" height="80" fill="#f9dfaf"/><circle cx="29" cy="39" r="13" fill="#f3a258"/><path fill="#639787" d="M0 39L24 50L43 41L80 48V80H0Z"/><path fill="#3c7e80" d="M0 51H80V80H0Z"/><path stroke="#ffe7ae" stroke-width="2" d="M5 53H43M23 58H39M12 64H29"/><path fill="#d7ae78" d="M80 46L0 80H80Z"/><path fill="#554634" d="M71 74H46Q58 62 54 44Q53 34 23 18L32 16L55 30L49 0H61L64 24L80 4V18Q55 41 71 74Z"/><path fill="#2c6653" d="M0 0H80V37Q72 42 70 29Q59 32 58 22Q47 29 41 19Q13 28 17 18Q0 22 0 14Z"/><path stroke="#2c6653" fill="none" d="M19 17L17 41M15 16L14 34M39 18L36 35M48 18L45 44M44 16L40 38"/><path fill="#698e4d" d="M0 0H53Q48 13 36 7Q17 20 15 11Q6 17 0 12ZM80 65Q68 55 69 70Q59 64 52 80H80Z"/>',
 train:'<path fill="#72a59b" d="M0 48 17 28 32 42 49 24 80 50v30H0Z"/><path fill="#345b59" d="M15 80 31 54h18l16 26"/><path fill="#f7e2b4" d="M20 80 33 54h3l-9 26m27 0-9-26h3l13 26"/><rect x="20" y="13" width="40" height="48" rx="10" fill="#fff6df"/><path fill="#db6341" d="M20 42h40v8H20Z"/><rect x="24" y="22" width="32" height="18" rx="4" fill="#20595e"/><path fill="#a8d5cc" d="M25 38v-9q0-6 5-6h11L28 38Z"/><path stroke="#fff6df" stroke-width="2" d="M40 22v18"/><circle cx="29" cy="54" r="3" fill="#f0ae49"/><circle cx="51" cy="54" r="3" fill="#f0ae49"/><rect x="34" y="16" width="12" height="3" rx="1.5" fill="#20595e"/>',
 food:'<rect width="80" height="80" fill="#f6dfb6"/><path d="M0 56h80v24H0" fill="#c96f48"/><path d="m42 48 19-36m-12 36 21-31" stroke="#694632" stroke-width="3" stroke-linecap="round"/><ellipse cx="39" cy="43" rx="28" ry="9" fill="#fffbeb"/><ellipse cx="39" cy="43" rx="24" ry="6" fill="#de8941"/><circle cx="29" cy="41" r="8" fill="#fff0cd"/><circle cx="44" cy="39" r="9" fill="#fff6e1"/><path fill="#1f7169" d="M11 43q29 12 56 0-4 18-20 21v4H31v-4Q15 61 11 43"/><path d="M15 50q24 10 48 0M26 25q-5-3 0-7t0-8m10 15q-5-3 0-7t0-8" stroke="#fffae3" stroke-width="2.5" fill="none"/>',
 fort:'<circle cx="57" cy="18" r="10" fill="#f5af68"/><path fill="#498773" d="M0 46q8-29 22-5l43-3Q78 16 80 37V80H0Z"/><path fill="#c6593b" d="M13 63V28h8v5h5v-5h7v5h6v-5h7v5h6v-5h8v35Z"/><path fill="#f5ce91" d="M12 35h49v3H12Zm0 12h49v2H12Z"/><path fill="#773a2c" d="M19 41h6v5h-6zm14 0h6v5h-6zm14 0h6v5h-6zM31 63v-6a6 6 0 0 1 12 0v6"/><path fill="#234f49" d="M0 56q6-7 18 6h37q12-15 25-12v30H0Z"/><path stroke="#4d6051" stroke-width="1.6" d="M29 29V10"/><path fill="#cb4e30" d="M29 10h14l-4 5 4 4H29Z"/>',
@@ -98,7 +100,7 @@ function editStop(i){
  const old=day().stops[i],s=old||{time:'12:00'};
  editor(old?'編輯地點':'新增地點',field('time','抵達時間',s.time,'time')+field('place','地點名稱',s.name,'text',128)+field('addr','完整地址或城市與區域',s.addr,'text',250)+
  '<label>旅行筆記（選填）<textarea id="note" rows="2" maxlength="600">'+esc(s.note)+'</textarea></label>'+
- '<label>Google 地圖分享連結（選填）<input id="url" type="url" placeholder="https://maps.app.goo.gl/…" value="'+esc(s.url)+'" maxlength="2048"><small>可貼上地點的分享網址，指定「Google 地圖」要打開的分店。路線仍依名稱與地址產生。若更換地點，請同步更換或清空網址。</small></label>',()=>{
+ '<label>Google 地圖分享連結（選填）<input id="url" type="url" placeholder="https://maps.app.goo.gl/…" value="'+esc(s.url)+'" maxlength="2048"><small>「Google 地圖」會開啟你貼的連結。步行路線優先使用長網址中的地標座標，讀不到座標時才用名稱和地址。換地點時記得更新或清空連結。</small></label>',()=>{
  const data={time:val('time'),name:val('place'),addr:val('addr'),note:val('note'),url:val('url')};
  if(data.url&&!validLink(data.url)){$('url').setCustomValidity('請貼上有效的 Google 地圖網址，或留空使用名稱和地址。');$('url').reportValidity();return}
  if(old){if(data.name===old.name){data.kind=old.kind;data.done=old.done}day().stops[i]=data}else day().stops.push(data);
@@ -114,7 +116,7 @@ function routes(stops){
  for(let start=0;start<stops.length-1;){
  let end=Math.min(start+4,stops.length-1),url;
  do{
- const args={origin:query(stops[start]),destination:query(stops[end])};
+ const args={origin:query(stops[start]),destination:query(stops[end]),travelmode:'walking'};
  if(end>start+1)args.waypoints=stops.slice(start+1,end).map(query).join('|');
  url=maps('dir',args);
  if(url.length<=2048||end===start+1)break;

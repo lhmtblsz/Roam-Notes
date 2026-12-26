@@ -33,10 +33,20 @@ function validLink(v){
  (/^(?:www\.|maps\.)?google\.(?:com|com\.tw|co\.jp|com\.hk)$/.test(u.hostname)&&(/^\/maps(?:\/|$)/.test(u.pathname)||(u.hostname.startsWith('maps.')&&u.pathname==='/'&&!!u.search))))}catch{return false}
 }
 
-// 路線一律以正式名稱和地址查詢。省略 origin，以裝置當下位置為起點。
-const query=s=>s.name+' '+s.addr;
+// 長版地點連結中，!3d 和 !4d 後面是地標的緯度與經度。
+// @ 後面只表示畫面中心。短網址或無法確認的格式仍用名稱和地址。
+function query(s){
+ if(validLink(s.url)){
+  const path=new URL(s.url).pathname;
+  const coords=path.startsWith('/maps/place/') && path.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)(?=!|\/|$)/);
+  if(coords && Math.abs(+coords[1])<=90 && Math.abs(+coords[2])<=180){
+   return coords[1]+','+coords[2];
+  }
+ }
+ return s.name+' '+s.addr;
+}
 const point=s=>validLink(s.url)?s.url:maps('search',{query:query(s)});
-const go=s=>maps('dir',{destination:query(s)});
+const go=s=>maps('dir',{destination:query(s),travelmode:'walking'});
 function link(url,label,key,style='soft',desc=label){
  return '<a class="link '+style+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(desc)+'">'+icon(key)+esc(label)+'</a>';
 }

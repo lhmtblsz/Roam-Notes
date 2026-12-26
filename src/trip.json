@@ -1,71 +1,37 @@
 {
   "id": "tamsui-bt-01",
-  "title": "淡水・北投",
+  "title": "《不能說的秘密》取景地",
   "date": "",
   "days": [
     {
-      "title": "淡水河岸",
+      "title": "從真理街走到榕堤",
       "stops": [
-        {
-          "time": "10:30",
-          "name": "捷運淡水站",
-          "addr": "新北市淡水區中正路1號",
-          "note": "在捷運站碰面，先到河邊走走，再往老街吃午餐。",
-          "kind": "train"
-        },
-        {
-          "time": "11:15",
-          "name": "淡水老街",
-          "addr": "新北市淡水區中正路",
-          "note": "挑一間小店吃阿給、喝魚丸湯，沿途逛逛老街巷弄。",
-          "kind": "food"
-        },
-        {
-          "time": "13:30",
-          "name": "淡水紅毛城",
-          "addr": "新北市淡水區中正路28巷1號",
-          "note": "留一小時看紅磚建築與河景。每月第一個週一通常休館。",
-          "kind": "fort"
-        },
-        {
-          "time": "16:00",
-          "name": "淡水漁人碼頭情人橋",
-          "addr": "新北市淡水區觀海路",
-          "note": "先查公車班次，日落前到橋邊散步。依季節調整抵達時間。",
-          "kind": "sea"
-        }
-      ]
-    },
-    {
-      "title": "北投散步",
-      "stops": [
-        {
-          "time": "09:50",
-          "name": "捷運新北投站",
-          "addr": "臺北市北投區大業路700號",
-          "note": "出站後往七星公園走，下一站是木造的歷史車站。",
-          "kind": "train"
-        },
         {
           "time": "10:00",
-          "name": "新北投車站",
-          "addr": "臺北市北投區七星街1號",
-          "note": "找找屋頂的老虎窗，看看鐵道展覽。週一休館。",
-          "kind": "fort"
+          "name": "真理街紅磚牆",
+          "addr": "地圖參考點｜真理街上的小白宮",
+          "note": "從小白宮附近沿真理街找紅磚牆。試著讓牆面從畫面一角往遠處延伸。",
+          "kind": "brick",
+          "url":
+          "https://www.google.com/maps/place/%E5%89%8D%E6%B8%85%E6%B7%A1%E6%B0%B4%E9%97%9C%E7%A8%85%E5%8B%99%E5%8F%B8%E5%AE%98%E9%82%B8(%E5%B0%8F%E7%99%BD%E5%AE%AE)/@25.174176,121.4362748,17z/data=!3m1!4b1!4m6!3m5!1s0x3442a5506f0b8d23:0x1ba0193257e91ac7!8m2!3d25.174176!4d121.4362748!16s%2Fg%2F155prj_t?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
         },
         {
-          "time": "10:50",
-          "name": "臺北市立圖書館北投分館",
-          "addr": "臺北市北投區光明路251號",
-          "note": "沿公園步道欣賞木造外觀，之後留時間在附近吃午餐。",
-          "kind": "park"
+          "time": "12:00",
+          "name": "淡水第一漁港防波堤（滬尾漁港）",
+          "addr": "地圖參考點｜淡水第一漁港",
+          "note": "在港邊開放的步道取景，把防波堤和對岸的山線一起拍進畫面。",
+          "kind": "harbor",
+          "url":
+          "https://www.google.com/maps/place/%E6%B7%A1%E6%B0%B4%E7%AC%AC%E4%B8%80%E6%BC%81%E6%B8%AF/@25.1730678,121.4351852,17z/data=!3m1!4b1!4m6!3m5!1s0x3442a55aa46baec5:0x6b92ff9e28ff9b54!8m2!3d25.1730678!4d121.4351852!16s%2Fg%2F11c48c6jxj?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
         },
         {
-          "time": "13:30",
-          "name": "地熱谷",
-          "addr": "臺北市北投區中山路30號之10",
-          "note": "沿步道看水面升起的白色蒸氣。週一通常休園。",
-          "kind": "park"
+          "time": "13:00",
+          "name": "淡水榕堤",
+          "addr": "地圖參考點｜水灣餐廳 榕堤店",
+          "note": "沿餐廳外的河岸散步，找一段榕樹枝葉自然垂下的地方，從樹蔭裡拍向河面。",
+          "kind": "banyan",
+          "url":
+          "https://www.google.com/maps/place/%E6%B0%B4%E7%81%A3%E9%A4%90%E5%BB%B3+%E6%A6%95%E5%A0%A4%E5%BA%97/@25.1717903,121.4367399,17z/data=!3m1!4b1!4m6!3m5!1s0x3442a55af4a485cf:0x95c5698025fe0fb7!8m2!3d25.1717903!4d121.4367399!16s%2Fg%2F12q4w0tmj?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
         }
       ]
     }
