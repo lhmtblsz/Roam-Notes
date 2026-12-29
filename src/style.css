@@ -1073,3 +1073,27 @@ h1.long {
   .vista { width: 143%; }
   h1.long { font-size: clamp(1.125rem, calc(8vw - .43rem), 1.9rem); }
 }
+
+/* 編輯地點與待補定位的提示 */
+.mapTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: -6px 0 16px;
+}
+#mapStatus {
+  flex: 1 1 185px;
+  font-size: .9rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#mapStatus[data-state="ok"] { color: var(--pine); }
+#mapStatus[data-state="warn"], .mapMissing { color: #825105; }
+#mapStatus[data-state="error"] { color: #a03224; }
+#previewMap { min-height: 44px; }
+#coordsBox[hidden], #previewMap[hidden] { display: none; }
+.mapMissing { font-size: .9rem; }
+.links:has(.mapMissing) { flex-wrap: wrap; }
+.address:empty { display: none; }
+.mapExample { overflow-wrap: anywhere; }

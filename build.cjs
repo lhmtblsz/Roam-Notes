@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { readable, esc } = require('./src/maps.js');
+const { readable, esc, mapProblem } = require('./src/maps.js');
 
 const read = (file) =>
   fs.readFileSync(path.join(__dirname, 'src', file), 'utf8').replace(/^\uFEFF/, '').trim();
@@ -22,9 +22,12 @@ for (const [index, day] of plan.days.entries()) {
     throw new Error('請檢查第 ' + (index + 1) + ' 天的 title 和 stops。');
   }
   for (const [n, place] of day.stops.entries()) {
-    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(place.time) ||
-        !nonempty(place.name) || !nonempty(place.addr)) {
-      throw new Error('第 ' + (index + 1) + ' 天第 ' + (n + 1) + ' 站需要 HH:MM、名稱和地址。');
+    if (!place || !/^([01]\d|2[0-3]):[0-5]\d$/.test(place.time) || !nonempty(place.name)) {
+      throw new Error('第 ' + (index+1) + ' 天第 ' + (n+1) + ' 站需要 HH:MM 和地點名稱。');
+    }
+    const problem = mapProblem(place);
+    if (problem) {
+      throw new Error('第 ' + (index+1) + ' 天第 ' + (n+1) + ' 站「' + place.name + '」' + problem);
     }
   }
   day.stops.sort((a, b) => a.time.localeCompare(b.time));

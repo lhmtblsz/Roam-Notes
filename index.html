@@ -1083,10 +1083,34 @@ h1.long {
   .vista { width: 143%; }
   h1.long { font-size: clamp(1.125rem, calc(8vw - .43rem), 1.9rem); }
 }
+
+/* 編輯地點與待補定位的提示 */
+.mapTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: -6px 0 16px;
+}
+#mapStatus {
+  flex: 1 1 185px;
+  font-size: .9rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#mapStatus[data-state="ok"] { color: var(--pine); }
+#mapStatus[data-state="warn"], .mapMissing { color: #825105; }
+#mapStatus[data-state="error"] { color: #a03224; }
+#previewMap { min-height: 44px; }
+#coordsBox[hidden], #previewMap[hidden] { display: none; }
+.mapMissing { font-size: .9rem; }
+.links:has(.mapMissing) { flex-wrap: wrap; }
+.address:empty { display: none; }
+.mapExample { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
-<div id="paper" class="shell"><h1>《不能說的秘密》取景地</h1><p>1 天 · 3 個地點</p><p class="hint">目前為閱讀版。若要編輯或用 AI 排行程，請在支援 JavaScript 的瀏覽器中開啟完整檔案。</p><section><h2>第 1 天　從真理街走到榕堤</h2><article><h3>10:00　真理街紅磚牆</h3><p class="address">地圖參考點｜真理街上的小白宮</p><p class="note">從小白宮附近沿真理街找紅磚牆。試著讓牆面從畫面一角往遠處延伸。</p><div class="row wrap"><a class="link soft" href="https://www.google.com/maps/place/%E5%89%8D%E6%B8%85%E6%B7%A1%E6%B0%B4%E9%97%9C%E7%A8%85%E5%8B%99%E5%8F%B8%E5%AE%98%E9%82%B8(%E5%B0%8F%E7%99%BD%E5%AE%AE)/@25.174176,121.4362748,17z/data=!3m1!4b1!4m6!3m5!1s0x3442a5506f0b8d23:0x1ba0193257e91ac7!8m2!3d25.174176!4d121.4362748!16s%2Fg%2F155prj_t?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Google 地圖"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 10C19.5 15 12 22 12 22S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>Google 地圖</a><a class="link primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.174176%2C121.4362748&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" aria-label="怎麼去"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m20.7 3.3-7.1 17.3-3.1-7.1-7.1-3.1Z"/></svg>怎麼去</a></div></article><article><h3>12:00　淡水第一漁港防波堤（滬尾漁港）</h3><p class="address">地圖參考點｜淡水第一漁港</p><p class="note">在港邊開放的步道取景，把防波堤和對岸的山線一起拍進畫面。</p><div class="row wrap"><a class="link soft" href="https://www.google.com/maps/place/%E6%B7%A1%E6%B0%B4%E7%AC%AC%E4%B8%80%E6%BC%81%E6%B8%AF/@25.1730678,121.4351852,17z/data=!3m1!4b1!4m6!3m5!1s0x3442a55aa46baec5:0x6b92ff9e28ff9b54!8m2!3d25.1730678!4d121.4351852!16s%2Fg%2F11c48c6jxj?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Google 地圖"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 10C19.5 15 12 22 12 22S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>Google 地圖</a><a class="link primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.1730678%2C121.4351852&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" aria-label="怎麼去"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m20.7 3.3-7.1 17.3-3.1-7.1-7.1-3.1Z"/></svg>怎麼去</a></div></article><article><h3>13:00　淡水榕堤</h3><p class="address">地圖參考點｜水灣餐廳 榕堤店</p><p class="note">沿餐廳外的河岸散步，找一段榕樹枝葉自然垂下的地方，從樹蔭裡拍向河面。</p><div class="row wrap"><a class="link soft" href="https://www.google.com/maps/place/%E6%B0%B4%E7%81%A3%E9%A4%90%E5%BB%B3+%E6%A6%95%E5%A0%A4%E5%BA%97/@25.1717903,121.4367399,17z/data=!3m1!4b1!4m6!3m5!1s0x3442a55af4a485cf:0x95c5698025fe0fb7!8m2!3d25.1717903!4d121.4367399!16s%2Fg%2F12q4w0tmj?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Google 地圖"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 10C19.5 15 12 22 12 22S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>Google 地圖</a><a class="link primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.1717903%2C121.4367399&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" aria-label="怎麼去"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m20.7 3.3-7.1 17.3-3.1-7.1-7.1-3.1Z"/></svg>怎麼去</a></div></article></section></div>
+<div id="paper" class="shell"><h1>《不能說的秘密》取景地</h1><p>1 天 · 3 個地點</p><p class="hint">目前為閱讀版。若要編輯，請在支援 JavaScript 的瀏覽器開啟完整檔案。</p><section><h2>第 1 天　從真理街走到榕堤</h2><article><h3>10:00　真理街紅磚牆</h3><p class="address">地圖參考點｜真理街上的小白宮</p><p class="note">從小白宮附近沿真理街找紅磚牆。試著讓牆面從畫面一角往遠處延伸。</p><div class="row wrap"><a class="link soft" href="https://www.google.com/maps/place/%E5%89%8D%E6%B8%85%E6%B7%A1%E6%B0%B4%E9%97%9C%E7%A8%85%E5%8B%99%E5%8F%B8%E5%AE%98%E9%82%B8(%E5%B0%8F%E7%99%BD%E5%AE%AE)/@25.174176,121.4362748,17z/data=!3m1!4b1!4m6!3m5!1s0x3442a5506f0b8d23:0x1ba0193257e91ac7!8m2!3d25.174176!4d121.4362748!16s%2Fg%2F155prj_t?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="在 Google 地圖查看 真理街紅磚牆"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 10C19.5 15 12 22 12 22S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>Google 地圖</a><a class="link primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.174176%2C121.4362748&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" aria-label="從目前位置前往 真理街紅磚牆"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m20.7 3.3-7.1 17.3-3.1-7.1-7.1-3.1Z"/></svg>怎麼去</a></div></article><article><h3>12:00　淡水第一漁港防波堤（滬尾漁港）</h3><p class="address">地圖參考點｜淡水第一漁港</p><p class="note">在港邊開放的步道取景，把防波堤和對岸的山線一起拍進畫面。</p><div class="row wrap"><a class="link soft" href="https://www.google.com/maps/place/%E6%B7%A1%E6%B0%B4%E7%AC%AC%E4%B8%80%E6%BC%81%E6%B8%AF/@25.1730678,121.4351852,17z/data=!3m1!4b1!4m6!3m5!1s0x3442a55aa46baec5:0x6b92ff9e28ff9b54!8m2!3d25.1730678!4d121.4351852!16s%2Fg%2F11c48c6jxj?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="在 Google 地圖查看 淡水第一漁港防波堤（滬尾漁港）"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 10C19.5 15 12 22 12 22S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>Google 地圖</a><a class="link primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.1730678%2C121.4351852&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" aria-label="從目前位置前往 淡水第一漁港防波堤（滬尾漁港）"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m20.7 3.3-7.1 17.3-3.1-7.1-7.1-3.1Z"/></svg>怎麼去</a></div></article><article><h3>13:00　淡水榕堤</h3><p class="address">地圖參考點｜水灣餐廳 榕堤店</p><p class="note">沿餐廳外的河岸散步，找一段榕樹枝葉自然垂下的地方，從樹蔭裡拍向河面。</p><div class="row wrap"><a class="link soft" href="https://www.google.com/maps/place/%E6%B0%B4%E7%81%A3%E9%A4%90%E5%BB%B3+%E6%A6%95%E5%A0%A4%E5%BA%97/@25.1717903,121.4367399,17z/data=!3m1!4b1!4m6!3m5!1s0x3442a55af4a485cf:0x95c5698025fe0fb7!8m2!3d25.1717903!4d121.4367399!16s%2Fg%2F12q4w0tmj?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="在 Google 地圖查看 淡水榕堤"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 10C19.5 15 12 22 12 22S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>Google 地圖</a><a class="link primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.1717903%2C121.4367399&amp;travelmode=walking" target="_blank" rel="noopener noreferrer" aria-label="從目前位置前往 淡水榕堤"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m20.7 3.3-7.1 17.3-3.1-7.1-7.1-3.1Z"/></svg>怎麼去</a></div></article></section></div>
 <div class="shell">
 <header class="row between">
 <div class="brand">
@@ -1256,41 +1280,103 @@ function maps(action,options){
  return url.href;
 }
 
-// 只接受指定的 Google 地圖網址。手動貼上的連結會優先用於地點按鈕。
-function validLink(v){
- if(!v)return false;
- try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&
- ((u.hostname==='maps.app.goo.gl'&&u.pathname.length>1)||(u.hostname==='goo.gl'&&u.pathname.startsWith('/maps/'))||
- (/^(?:www\.|maps\.)?google\.(?:com|com\.tw|co\.jp|com\.hk)$/.test(u.hostname)&&(/^\/maps(?:\/|$)/.test(u.pathname)||(u.hostname.startsWith('maps.')&&u.pathname==='/'&&!!u.search))))}catch{return false}
+// 接受 Google 地圖的單一地點分享連結，不接受一般網頁與整段路線。
+function validLink(value) {
+  if (typeof value !== 'string' || value.length > 2048 ||
+      !/^https:\/\//i.test(value) || /[\s\\]/.test(value)) return false;
+  try {
+    const u = new URL(value);
+    if (u.username || u.password || u.port) return false;
+    const host = u.hostname;
+    const path = u.pathname;
+    if (host === 'maps.app.goo.gl') return /^\/[\w-]+\/?$/.test(path);
+    if (host === 'goo.gl') return /^\/maps\/[\w-]+\/?$/.test(path);
+    if (!/^(?:www\.|maps\.)?google\.(?:com|com\.tw|co\.jp|com\.hk)$/.test(host)) return false;
+    if (/^\/maps\/place\/[^/]+/.test(path)) return true;
+    const isPin = /^\/maps(?:\/search)?\/?$/.test(path) ||
+      (host.startsWith('maps.') && path === '/');
+    return isPin && !!parseCoords(u.searchParams.get('query') || u.searchParams.get('q'));
+  } catch {
+    return false;
+  }
 }
 
-// 長版地點連結中，!3d 和 !4d 後面是地標的緯度與經度。
-// @ 後面只表示畫面中心。短網址或無法確認的格式仍用名稱和地址。
-function query(s){
- if(validLink(s.url)){
-  const path=new URL(s.url).pathname;
-  const coords=path.startsWith('/maps/place/') && path.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)(?=!|\/|$)/);
-  if(coords && Math.abs(+coords[1])<=90 && Math.abs(+coords[2])<=180){
-   return coords[1]+','+coords[2];
-  }
- }
- return s.name+' '+s.addr;
+// 座標一律是「緯度,經度」，接受全形或半形逗號。
+function parseCoords(text) {
+  const match = String(text || '').trim().match(
+    /^([+-]?\d+(?:\.\d+)?)\s*[,，]\s*([+-]?\d+(?:\.\d+)?)$/
+  );
+  if (!match) return '';
+  const lat = Number(match[1]), lng = Number(match[2]);
+  if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return '';
+  return lat + ',' + lng;
 }
-const point=s=>validLink(s.url)?s.url:maps('search',{query:query(s)});
-const go=s=>maps('dir',{destination:query(s),travelmode:'walking'});
+
+// 只讀地標。網址裡 @ 後面可能只是螢幕中心，不能拿來導航。
+function coordsFromLink(value) {
+  if (!validLink(value)) return '';
+  const u = new URL(value);
+  if (u.hostname === 'maps.app.goo.gl' || u.hostname === 'goo.gl') return '';
+  if (u.pathname.startsWith('/maps/place/')) {
+    const pins = [...u.pathname.matchAll(/!3d(-?[\d.]+)!4d(-?[\d.]+)(?=!|\/|$)/g)];
+    if (pins.length === 1) return parseCoords(pins[0][1] + ',' + pins[0][2]);
+    if (pins.length > 1) return '';
+    try {
+      return parseCoords(decodeURIComponent(u.pathname.split('/')[3]));
+    } catch {
+      return '';
+    }
+  }
+  return parseCoords(u.searchParams.get('query') || u.searchParams.get('q'));
+}
+
+// point 供地圖按鈕開啟原連結。query 供兩種路線使用，絕不拼接名稱或地址。
+function point(s) {
+  return validLink(s.url) ? s.url : '';
+}
+function query(s) {
+  return point(s) ? coordsFromLink(s.url) || parseCoords(s.coords) : '';
+}
+function go(s) {
+  const dest = query(s);
+  return dest ? maps('dir', {destination:dest, travelmode:'walking'}) : '';
+}
+function mapProblem(s) {
+  if (!s.url) return '請貼上 Google 地圖的地點分享連結。';
+  if (!point(s)) return '不支援這個網址。請從 Google 地圖分享單一地點，或貼含座標的地點網址。';
+  if (!query(s)) return '請補上有效的緯度、經度，或換成含地標座標的完整連結。';
+  return '';
+}
 function link(url,label,key,style='soft',desc=label){
  return '<a class="link '+style+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(desc)+'">'+icon(key)+esc(label)+'</a>';
 }
 
 
-// 預覽器無法執行 JavaScript 時，仍可閱讀完整行程與地圖連結。
-function readable(t){
- return '<h1>'+esc(t.title)+'</h1><p>'+(t.date?esc(t.date)+' 起 · ':'')+t.days.length+' 天 · '+qty(t)+' 個地點</p><p class="hint">目前為閱讀版。若要編輯或用 AI 排行程，請在支援 JavaScript 的瀏覽器中開啟完整檔案。</p>'+
- t.days.map((d,i)=>'<section><h2>第 '+(i+1)+' 天　'+esc(d.title)+'</h2>'+d.stops.map(s=>'<article><h3>'+esc(s.time)+'　'+esc(s.name)+'</h3><p class="address">'+esc(s.addr)+'</p><p class="note">'+esc(s.note)+'</p><div class="row wrap">'+link(point(s),'Google 地圖','pin')+link(go(s),'怎麼去','go','primary')+'</div></article>').join('')+'</section>').join('');
+// 一般卡片和純閱讀版使用同一組按鈕。舊資料缺定位時只給提示。
+function mapLinks(s) {
+  if (!point(s)) return '<span class="mapMissing">待補地圖連結</span>';
+  const view = link(point(s), 'Google 地圖', 'pin', 'soft', '在 Google 地圖查看 ' + s.name);
+  const route = go(s);
+  return view + (route
+    ? link(route, '怎麼去', 'go', 'primary', '從目前位置前往 ' + s.name)
+    : '<span class="mapMissing">待補座標</span>');
 }
 
-// 只有 Node.js 打包時才會匯出這兩個函式。瀏覽器不需要額外套件。
-if (typeof module !== "undefined" && module.exports) module.exports = { readable, esc };
+function readable(t) {
+  return '<h1>' + esc(t.title) + '</h1><p>' + (t.date ? esc(t.date) + ' 起 · ' : '') +
+    t.days.length + ' 天 · ' + qty(t) + ' 個地點</p>' +
+    '<p class="hint">目前為閱讀版。若要編輯，請在支援 JavaScript 的瀏覽器開啟完整檔案。</p>' +
+    t.days.map((d,i) => '<section><h2>第 ' + (i+1) + ' 天　' + esc(d.title) + '</h2>' +
+      d.stops.map(s => '<article><h3>' + esc(s.time) + '　' + esc(s.name) + '</h3>' +
+        '<p class="address">' + esc(s.addr) + '</p><p class="note">' + esc(s.note) + '</p>' +
+        '<div class="row wrap">' + mapLinks(s) + '</div></article>').join('') +
+    '</section>').join('');
+}
+
+// 打包時，讓 build.cjs 也能使用同一套驗證。
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { readable, esc, mapProblem };
+}
 
 'use strict';
 const $=id=>document.getElementById(id);
@@ -1349,7 +1435,7 @@ function render(){
  return '<article class="stop '+(s.done?'done':'')+'"><div class="stamp"><time>'+esc(s.time)+'</time><button data-check="'+i+'" class="check" aria-label="'+esc((s.done?'取消走訪 ':'標記已走訪 ')+s.name)+'" title="標記已走訪" aria-pressed="'+!!s.done+'">'+icon('tick')+'</button></div>'+
  '<div class="card">'+artwork(s)+'<div class="info"><h3>'+esc(s.name)+'</h3><p class="address">'+esc(s.addr)+'</p>'+note+'</div>'+
  '<button class="edit square" data-edit="'+i+'" title="編輯地點" aria-label="編輯 '+esc(s.name)+'">'+icon('pen')+'</button>'+
- '<div class="links">'+link(point(s),'Google 地圖','pin','soft','在 Google 地圖查看 '+s.name)+link(go(s),'怎麼去','go','primary','從目前位置前往 '+s.name)+'</div></div></article>';
+ '<div class="links">'+mapLinks(s)+'</div></div></article>';
  }).join('');
 }
 $('tabs').onclick=e=>{const b=e.target.closest('[data-day]');if(b){active=+b.dataset.day;render();$('tabs').children[active].focus({preventScroll:true})}};
@@ -1389,23 +1475,97 @@ function editDay(newDay){
 }
 $('moreDays').onclick=()=>editDay(true);$('dayEdit').onclick=()=>editDay(false);
 
-// 編輯景點與分享網址，儲存後依時間排序。
-function editStop(i){
- const old=day().stops[i],s=old||{time:'12:00'};
- editor(old?'編輯地點':'新增地點',field('time','抵達時間',s.time,'time')+field('place','地點名稱',s.name,'text',128)+field('addr','完整地址或城市與區域',s.addr,'text',250)+
- '<label>旅行筆記（選填）<textarea id="note" rows="2" maxlength="600">'+esc(s.note)+'</textarea></label>'+
- '<label>Google 地圖分享連結（選填）<input id="url" type="url" placeholder="https://maps.app.goo.gl/…" value="'+esc(s.url)+'" maxlength="2048"><small>「Google 地圖」會開啟你貼的連結。步行路線優先使用長網址中的地標座標，讀不到座標時才用名稱和地址。換地點時記得更新或清空連結。</small></label>',()=>{
- const data={time:val('time'),name:val('place'),addr:val('addr'),note:val('note'),url:val('url')};
- if(data.url&&!validLink(data.url)){$('url').setCustomValidity('請貼上有效的 Google 地圖網址，或留空使用名稱和地址。');$('url').reportValidity();return}
- if(old){if(data.name===old.name){data.kind=old.kind;data.done=old.done}day().stops[i]=data}else day().stops.push(data);
- day().stops.sort((a,b)=>a.time.localeCompare(b.time));save('已按抵達時間排列');
- },old?()=>{day().stops.splice(i,1);save('已移除地點')}:null);
- $('url').oninput=()=>$('url').setCustomValidity('');
+// 新增與編輯景點都要提供地圖連結。只在連結讀不到座標時要求手動補上。
+function editStop(i) {
+  const old = day().stops[i];
+  const s = old || {time:'12:00'};
+  const body =
+    field('time', '抵達時間', s.time, 'time') +
+    field('place', '地點名稱', s.name, 'text', 128) +
+    '<label>Google 地圖分享連結（必填）' +
+      '<input id="url" type="url" required maxlength="2048" autocomplete="off" ' +
+      'placeholder="https://maps.app.goo.gl/…" aria-describedby="mapStatus" value="' +
+      esc(s.url) + '"></label>' +
+    '<div class="mapTools"><p id="mapStatus" role="status"></p>' +
+      '<a class="link soft" id="previewMap" target="_blank" rel="noopener noreferrer" hidden>' +
+      icon('pin') + '預覽地點</a></div>' +
+    '<label id="coordsBox" hidden>緯度,經度（此連結需補填）' +
+      '<input id="coords" type="text" maxlength="64" placeholder="25.1730678,121.4351852" ' +
+      'value="' + esc(s.coords) + '" aria-describedby="mapStatus">' +
+      '<small>請從同一個圖釘複製座標。預覽開啟分享連結，導航使用這組座標。</small></label>' +
+    field('addr', '地址或位置說明（選填）', s.addr, 'text', 250, false) +
+    '<label>旅行筆記（選填）<textarea id="note" rows="2" maxlength="600">' +
+    esc(s.note) + '</textarea></label>';
+
+  editor(old ? '編輯地點' : '新增地點', body, commit, old ? () => {
+    day().stops.splice(i, 1);
+    save('已移除地點');
+  } : null);
+
+  function updateMap() {
+    const url = val('url');
+    const valid = validLink(url);
+    const auto = coordsFromLink(url);
+    const manual = valid && !auto;
+    const preview = $('previewMap');
+    preview.hidden = !valid;
+    if (valid) preview.href = url;
+    else preview.removeAttribute('href');
+
+    $('coordsBox').hidden = !manual;
+    $('coords').disabled = !manual;
+    $('coords').required = manual;
+    const coords = manual ? val('coords') : '';
+    const issue = mapProblem({url, coords});
+    $('url').setCustomValidity(valid ? '' : issue);
+    $('coords').setCustomValidity(manual ? issue : '');
+
+    const status = $('mapStatus');
+    status.dataset.state = !valid || (issue && coords) ? 'error' : issue ? 'warn' : 'ok';
+    if (!url) status.textContent = '請貼上 Google 地圖的單一地點連結。';
+    else if (!valid) status.textContent = issue;
+    else if (auto) status.textContent = '已取得地點座標 ' + auto;
+    else if (!coords) status.textContent = '連結未提供可讀座標。請補填下方欄位，或換成含座標的完整網址。';
+    else if (issue) status.textContent = issue;
+    else status.textContent = '已填入座標 ' + parseCoords(coords) + '，請確認與圖釘相符。';
+  }
+
+  function commit() {
+    const data = {time:val('time'), name:val('place'), url:val('url'),
+                  addr:val('addr'), note:val('note')};
+    if (!coordsFromLink(data.url)) data.coords = parseCoords(val('coords'));
+    const issue = mapProblem(data);
+    if (issue) {
+      updateMap();
+      (validLink(data.url) ? $('coords') : $('url')).reportValidity();
+      return;
+    }
+    if (old && data.url === old.url && data.name !== old.name) {
+      if (!confirm('你改了名稱，但還在使用「' + old.name +
+        '」的連結。確定保留原連結嗎？按取消可回去更換。')) return;
+    }
+    if (old && (old.name === data.name || old.url === data.url)) data.kind = old.kind;
+    if (old && query(old) === query(data)) data.done = old.done;
+    if (old) day().stops[i] = data;
+    else day().stops.push(data);
+    day().stops.sort((a,b) => a.time.localeCompare(b.time));
+    save('已按抵達時間排列');
+  }
+
+  let lastUrl = val('url');
+  $('url').oninput = () => {
+    if (val('url') !== lastUrl) $('coords').value = '';
+    lastUrl = val('url');
+    updateMap();
+  };
+  $('coords').oninput = updateMap;
+  updateMap();
 }
 $('add').onclick=()=>editStop(-1);
 
 // 手機瀏覽器每段最多三個中途站，連續兩段共用首尾銜接站。
 function routes(stops){
+ if (stops.some(s => !query(s))) return [];
  let parts=[];
  for(let start=0;start<stops.length-1;){
  let end=Math.min(start+4,stops.length-1),url;
@@ -1420,10 +1580,20 @@ function routes(stops){
  }
  return parts;
 }
-$('route').onclick=()=>{
- const stops=day().stops;
- modal('整日路線','<p class="hint">按抵達時間從第一站出發。部分裝置或大眾運輸模式可能略過中途站，請比對站名，或用各站的「怎麼去」。</p><div class="routes">'+routes(stops).map(p=>
- link(p.url,'第 '+(p.start+1)+' 至 '+(p.end+1)+' 站 · Google 地圖','route')+'<p class="small muted" style="margin-top:8px">'+stops.slice(p.start,p.end+1).map(s=>esc(s.name)).join('  →  ')+'</p>').join('')+'</div>');
+$('route').onclick = () => {
+  const stops = day().stops;
+  const missing = stops.filter(s => !query(s));
+  if (missing.length) {
+    modal('請先補齊定位', '<p class="hint">點各站的鉛筆補上地圖連結或座標，再開啟整日路線。</p>' +
+      missing.map(s => '<p>' + esc(s.time) + '　' + esc(s.name) + '</p>').join(''));
+    return;
+  }
+  modal('整日路線', '<p class="hint">從第一站依序步行。若 Google 地圖略過中途站，請分別使用各站的「怎麼去」。</p>' +
+    '<div class="routes">' + routes(stops).map(p =>
+      link(p.url, '第 ' + (p.start+1) + ' 至 ' + (p.end+1) + ' 站 · Google 地圖', 'route') +
+      '<p class="small muted" style="margin-top:8px">' +
+      stops.slice(p.start,p.end+1).map(s => esc(s.name)).join(' → ') + '</p>'
+    ).join('') + '</div>');
 };
 let wishes='',draft='';
 
@@ -1432,10 +1602,11 @@ function promptFor(w){
  return '請用繁體中文幫我規劃一趟旅行。我的需求如下。\n'+(w||'【請填寫目的地、日期或天數、出發點、交通方式、預算和必去景點】')+
  '\n請先上網核對每站的正式名稱、分店、地址、預定日期的開放情況，以官方資訊為優先。同區排在一起，保留交通、用餐與休息時間。若無法確認，請在筆記標「待確認」，不要捏造店名、門牌、網址或班次。'+
  '\n我會把結果貼回「漫遊手帖」，請只輸出下列格式的純文字，使用半形 | 分隔，不能用 Markdown 表格、項目符號或其他段落。'+
- '\n首行寫 旅程|旅行名稱|出發日期（YYYY-MM-DD，未知請留空）。每天先寫一行 DAY|當日主題，接著每站各一行，格式為 HH:MM|地點正式名稱|含城市的完整地址或區域|停留時間與交通提醒。使用 24 小時制，欄位內不可再有 | 或換行。'+
- '\n格式範例（請換成我的目的地）\n旅程|淡水慢遊|\nDAY|淡水河岸\n10:30|捷運淡水站|新北市淡水區中正路1號|集合後步行到老街\n11:15|淡水老街|新北市淡水區中正路|預留 90 分鐘吃午餐';
+  '\n首行寫 旅程|旅行名稱|出發日期（YYYY-MM-DD，未知請留空）。每天先寫 DAY|當日主題。'+
+  '\n每站用六欄：HH:MM|地點名稱|地址或區域|備註|Google 地圖地點網址|緯度,經度。時間用 24 小時制，空欄保留分隔符號。'+
+  '\n只用我提供或能核實的單一地點連結。無法確認網址或座標就留空，交給我補填。不可依名稱組合搜尋網址。'+
+  '\n範例（改成我的目的地）\n旅程|淡水散步|\nDAY|河岸\n12:00|淡水第一漁港||港邊散步|https://www.google.com/maps/search/?api=1&query=25.1730678%2C121.4351852|';
 }
-
 // 檢查 AI 回傳的純文字格式與時間，整理為行程資料。
 function parsePlan(raw){
  const rows=raw.trim().replace(/^\uFEFF/,'').split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('\x60\x60\x60'));
@@ -1449,8 +1620,14 @@ function parsePlan(raw){
    if(b&&(!/^\d{4}-\d\d-\d\d$/.test(b)||isNaN(Date.parse(b))||new Date(b).toISOString().slice(0,10)!==b))throw Error('出發日期請用 YYYY-MM-DD，或留空。');
   }else if(i>0&&/^DAY(\s*\d+)?$/i.test(key)&&a&&cols.length===2){
    d={title:a,stops:[]};data.days.push(d);
-  }else if(d&&/^([01]?\d|2[0-3]):[0-5]\d$/.test(key)&&a&&b&&cols.length>=3&&cols.length<=4){
-   d.stops.push({time:key.padStart(5,'0'),name:a,addr:b,note:c||''});
+    } else if (d && /^([01]?\d|2[0-3]):[0-5]\d$/.test(key) && a && cols.length <= 6) {
+   const stop = {
+    time: key.padStart(5,'0'), name: a, addr: b || '', note: c || '', url: cols[4] || ''
+   };
+   if (!coordsFromLink(stop.url)) stop.coords = parseCoords(cols[5]);
+   const problem = mapProblem(stop);
+   if (problem) throw Error('第 ' + (i+1) + ' 行「' + a + '」' + problem);
+   d.stops.push(stop);
   }else throw Error('第 '+(i+1)+' 行格式有誤，請查看下方範例。');
  }
  if(!data.title||!data.days.length||data.days.some(x=>!x.stops.length))throw Error('請填寫旅行名稱，且每天至少要有一個地點。');
@@ -1466,8 +1643,9 @@ function wizard(step=1){
  '<label>想去哪裡？<textarea rows="4" id="wish" placeholder="例如：京都 3 天 2 夜，從京都站出發，搭大眾運輸。想去清水寺、嵐山，喜歡咖啡店和攝影，每天不超過 5 站。">'+esc(wishes)+'</textarea><small>可填日期與住宿區域，請略過訂房代碼等私人資訊。</small></label>'+
  '<details id="details"><summary>查看完整提示詞</summary><textarea readonly id="prompt" aria-label="完整提示詞" rows="7"></textarea></details>'+
  '<div class="buttons"><button class="btn primary" id="copy">'+icon('copy')+'複製提示詞</button></div>':
- '<label>貼上 AI 回覆的完整行程<textarea id="paste" rows="7" placeholder="旅程|旅行名稱|出發日期&#10;DAY|當日主題&#10;10:00|地點|完整地址|備註">'+esc(draft)+'</textarea></label>'+
- '<div id="result" role="status"></div><details><summary>查看格式範例</summary><p class="small">旅程|北投半日遊|<br>DAY|北投散步<br>09:50|捷運新北投站|臺北市北投區大業路700號|集合<br>10:00|新北投車站|臺北市北投區七星街1號|看歷史車站</p></details>'+
+  '<label>貼上 AI 回覆的完整行程<textarea id="paste" rows="7" placeholder="旅程|旅行名稱|出發日期&#10;DAY|當日主題&#10;10:00|地點|地址|備註|地圖網址|緯度,經度">'+esc(draft)+'</textarea></label>'+
+ '<p class="small muted">每站第 5 欄請貼上地點連結。若連結不能取得座標，請在第 6 欄補上緯度,經度。空欄請保留 |。</p>'+
+ '<div id="result" role="status"></div><details><summary>查看格式範例</summary><p class="small mapExample">旅程|淡水散步|<br>DAY|河岸<br>12:00|淡水第一漁港||港邊散步|https://www.google.com/maps/search/?api=1&amp;query=25.1730678%2C121.4351852|</p></details>'+
  '<p class="muted small">套用後會取代目前行程。如需保留，請先下載。</p><div class="buttons"><button class="btn outline" id="backup">下載原行程</button><button class="btn primary" id="apply" disabled>套用新行程</button></div>')+
  (undo?'<button class="btn" id="undo">還原上一次匯入前的行程</button>':''));
  $('first').onclick=()=>wizard(1);$('second').onclick=()=>wizard(2);

@@ -25,38 +25,100 @@ function maps(action,options){
  return url.href;
 }
 
-// 只接受指定的 Google 地圖網址。手動貼上的連結會優先用於地點按鈕。
-function validLink(v){
- if(!v)return false;
- try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&
- ((u.hostname==='maps.app.goo.gl'&&u.pathname.length>1)||(u.hostname==='goo.gl'&&u.pathname.startsWith('/maps/'))||
- (/^(?:www\.|maps\.)?google\.(?:com|com\.tw|co\.jp|com\.hk)$/.test(u.hostname)&&(/^\/maps(?:\/|$)/.test(u.pathname)||(u.hostname.startsWith('maps.')&&u.pathname==='/'&&!!u.search))))}catch{return false}
+// 接受 Google 地圖的單一地點分享連結，不接受一般網頁與整段路線。
+function validLink(value) {
+  if (typeof value !== 'string' || value.length > 2048 ||
+      !/^https:\/\//i.test(value) || /[\s\\]/.test(value)) return false;
+  try {
+    const u = new URL(value);
+    if (u.username || u.password || u.port) return false;
+    const host = u.hostname;
+    const path = u.pathname;
+    if (host === 'maps.app.goo.gl') return /^\/[\w-]+\/?$/.test(path);
+    if (host === 'goo.gl') return /^\/maps\/[\w-]+\/?$/.test(path);
+    if (!/^(?:www\.|maps\.)?google\.(?:com|com\.tw|co\.jp|com\.hk)$/.test(host)) return false;
+    if (/^\/maps\/place\/[^/]+/.test(path)) return true;
+    const isPin = /^\/maps(?:\/search)?\/?$/.test(path) ||
+      (host.startsWith('maps.') && path === '/');
+    return isPin && !!parseCoords(u.searchParams.get('query') || u.searchParams.get('q'));
+  } catch {
+    return false;
+  }
 }
 
-// 長版地點連結中，!3d 和 !4d 後面是地標的緯度與經度。
-// @ 後面只表示畫面中心。短網址或無法確認的格式仍用名稱和地址。
-function query(s){
- if(validLink(s.url)){
-  const path=new URL(s.url).pathname;
-  const coords=path.startsWith('/maps/place/') && path.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)(?=!|\/|$)/);
-  if(coords && Math.abs(+coords[1])<=90 && Math.abs(+coords[2])<=180){
-   return coords[1]+','+coords[2];
-  }
- }
- return s.name+' '+s.addr;
+// 座標一律是「緯度,經度」，接受全形或半形逗號。
+function parseCoords(text) {
+  const match = String(text || '').trim().match(
+    /^([+-]?\d+(?:\.\d+)?)\s*[,，]\s*([+-]?\d+(?:\.\d+)?)$/
+  );
+  if (!match) return '';
+  const lat = Number(match[1]), lng = Number(match[2]);
+  if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return '';
+  return lat + ',' + lng;
 }
-const point=s=>validLink(s.url)?s.url:maps('search',{query:query(s)});
-const go=s=>maps('dir',{destination:query(s),travelmode:'walking'});
+
+// 只讀地標。網址裡 @ 後面可能只是螢幕中心，不能拿來導航。
+function coordsFromLink(value) {
+  if (!validLink(value)) return '';
+  const u = new URL(value);
+  if (u.hostname === 'maps.app.goo.gl' || u.hostname === 'goo.gl') return '';
+  if (u.pathname.startsWith('/maps/place/')) {
+    const pins = [...u.pathname.matchAll(/!3d(-?[\d.]+)!4d(-?[\d.]+)(?=!|\/|$)/g)];
+    if (pins.length === 1) return parseCoords(pins[0][1] + ',' + pins[0][2]);
+    if (pins.length > 1) return '';
+    try {
+      return parseCoords(decodeURIComponent(u.pathname.split('/')[3]));
+    } catch {
+      return '';
+    }
+  }
+  return parseCoords(u.searchParams.get('query') || u.searchParams.get('q'));
+}
+
+// point 供地圖按鈕開啟原連結。query 供兩種路線使用，絕不拼接名稱或地址。
+function point(s) {
+  return validLink(s.url) ? s.url : '';
+}
+function query(s) {
+  return point(s) ? coordsFromLink(s.url) || parseCoords(s.coords) : '';
+}
+function go(s) {
+  const dest = query(s);
+  return dest ? maps('dir', {destination:dest, travelmode:'walking'}) : '';
+}
+function mapProblem(s) {
+  if (!s.url) return '請貼上 Google 地圖的地點分享連結。';
+  if (!point(s)) return '不支援這個網址。請從 Google 地圖分享單一地點，或貼含座標的地點網址。';
+  if (!query(s)) return '請補上有效的緯度、經度，或換成含地標座標的完整連結。';
+  return '';
+}
 function link(url,label,key,style='soft',desc=label){
  return '<a class="link '+style+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(desc)+'">'+icon(key)+esc(label)+'</a>';
 }
 
 
-// 預覽器無法執行 JavaScript 時，仍可閱讀完整行程與地圖連結。
-function readable(t){
- return '<h1>'+esc(t.title)+'</h1><p>'+(t.date?esc(t.date)+' 起 · ':'')+t.days.length+' 天 · '+qty(t)+' 個地點</p><p class="hint">目前為閱讀版。若要編輯或用 AI 排行程，請在支援 JavaScript 的瀏覽器中開啟完整檔案。</p>'+
- t.days.map((d,i)=>'<section><h2>第 '+(i+1)+' 天　'+esc(d.title)+'</h2>'+d.stops.map(s=>'<article><h3>'+esc(s.time)+'　'+esc(s.name)+'</h3><p class="address">'+esc(s.addr)+'</p><p class="note">'+esc(s.note)+'</p><div class="row wrap">'+link(point(s),'Google 地圖','pin')+link(go(s),'怎麼去','go','primary')+'</div></article>').join('')+'</section>').join('');
+// 一般卡片和純閱讀版使用同一組按鈕。舊資料缺定位時只給提示。
+function mapLinks(s) {
+  if (!point(s)) return '<span class="mapMissing">待補地圖連結</span>';
+  const view = link(point(s), 'Google 地圖', 'pin', 'soft', '在 Google 地圖查看 ' + s.name);
+  const route = go(s);
+  return view + (route
+    ? link(route, '怎麼去', 'go', 'primary', '從目前位置前往 ' + s.name)
+    : '<span class="mapMissing">待補座標</span>');
 }
 
-// 只有 Node.js 打包時才會匯出這兩個函式。瀏覽器不需要額外套件。
-if (typeof module !== "undefined" && module.exports) module.exports = { readable, esc };
+function readable(t) {
+  return '<h1>' + esc(t.title) + '</h1><p>' + (t.date ? esc(t.date) + ' 起 · ' : '') +
+    t.days.length + ' 天 · ' + qty(t) + ' 個地點</p>' +
+    '<p class="hint">目前為閱讀版。若要編輯，請在支援 JavaScript 的瀏覽器開啟完整檔案。</p>' +
+    t.days.map((d,i) => '<section><h2>第 ' + (i+1) + ' 天　' + esc(d.title) + '</h2>' +
+      d.stops.map(s => '<article><h3>' + esc(s.time) + '　' + esc(s.name) + '</h3>' +
+        '<p class="address">' + esc(s.addr) + '</p><p class="note">' + esc(s.note) + '</p>' +
+        '<div class="row wrap">' + mapLinks(s) + '</div></article>').join('') +
+    '</section>').join('');
+}
+
+// 打包時，讓 build.cjs 也能使用同一套驗證。
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { readable, esc, mapProblem };
+}
